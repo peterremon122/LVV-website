@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Are You Sure?</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #ffc0cb;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  text-align: center;
+}
+
+img {
+  width: 40vw;
+  max-width: 220px;
+  margin-bottom: 15px;
+  transition: 0.3s;
+}
+
+.shy {
+  animation: shyAnim 0.5s ease;
+}
+
+@keyframes shyAnim {
+  0% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.05) rotate(-5deg); }
+  50% { transform: scale(1.1) rotate(5deg); }
+  75% { transform: scale(1.05) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+h1 {
+  font-size: clamp(20px, 5vw, 32px);
+  margin-bottom: 25px;
+}
+
+.buttons {
+  display: flex;
+  gap: 20px;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: clamp(16px, 4vw, 22px);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+#yes {
+  background: #4CAF50;
+  color: white;
+}
+
+#no {
+  background: #f44336;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<img id="teddy" src="teddy.png" alt="teddy">
+
+<h1 id="text">Are you sure?</h1>
+
+<div class="buttons">
+  <button id="yes">Yes</button>
+  <button id="no">No</button>
+</div>
+
+<script>
+let yesBtn = document.getElementById("yes");
+let noBtn = document.getElementById("no");
+let teddy = document.getElementById("teddy");
+let text = document.getElementById("text");
+
+let yesScale = 1;
+let noScale = 1;
+let clickCount = 0;
+
+let messages = [
+  "Are you sure?",
+  "Think again 😢",
+  "Please don't say no 💔",
+  "Try one more time 🥺",
+  "Last chance 😭",
+  "Don't break my heart 💖",
+  "Okay this hurts 😞",
+  "Final answer? 😶"
+];
+
+noBtn.addEventListener("click", () => {
+  clickCount++;
+
+  yesScale += 0.27;
+  noScale -= 0.2;
+
+  yesBtn.style.transform = `scale(${yesScale})`;
+  noBtn.style.transform = `scale(${noScale})`;
+
+  text.innerText = messages[Math.min(clickCount, messages.length - 1)];
+
+  teddy.classList.add("shy");
+  setTimeout(() => teddy.classList.remove("shy"), 500);
+
+  if (noScale <= 0.3) {
+    noBtn.style.display = "none";
+  }
+
+  if (yesScale >= 4) {
+    yesBtn.style.position = "fixed";
+    yesBtn.style.top = "0";
+    yesBtn.style.left = "0";
+    yesBtn.style.width = "100vw";
+    yesBtn.style.height = "100vh";
+    yesBtn.style.fontSize = "40px";
+    yesBtn.style.borderRadius = "0";
+    noBtn.style.display = "none";
+  }
+});
+
+
+// 🔥 الربط الصح هنا
+yesBtn.addEventListener("click", () => {
+  window.location.href = "G2.html";
+});
+</script>
+
+</body>
+</html>

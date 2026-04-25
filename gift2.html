@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gift 2 - Video</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: #fff0f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+.player {
+  width: min(900px, 92%);
+  background: #ffd6e0;
+  border-radius: 25px;
+  padding: 20px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  flex-wrap: wrap;
+}
+
+/* الاستوانة (تمام زي ما عندك) */
+.disk {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+  background: #111;
+  overflow: hidden;
+}
+
+.disk::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(#000,#333,#000,#222,#000);
+  animation: spin 2.5s linear infinite;
+}
+
+.disk::after {
+  content: "";
+  position: absolute;
+  width: 45px;
+  height: 45px;
+  background: #ffd6e0;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  z-index: 2;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* الفيديو */
+.videoBox {
+  flex: 1;
+  min-width: 250px;
+  background: #ffb6c1;
+  border-radius: 20px;
+  padding: 10px;
+  position: relative;
+  height: 250px;
+}
+
+/* YouTube player container */
+#player {
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+}
+
+/* النص */
+.text {
+  width: 100%;
+  text-align: center;
+  margin-top: 10px;
+  color: #b44b5a;
+  font-size: 20px;
+  font-weight: bold;
+}
+.back-btn {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: #ff9fb3;
+  color: #5a2a33;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: 0.2s;
+  user-select: none;
+}
+
+.back-btn:hover {
+  transform: scale(1.05);
+  background: #ff7f9c;
+}
+</style>
+</head>
+
+<body>
+
+<div class="player">
+
+  <div class="disk"></div>
+
+  <div class="videoBox">
+    <div id="player"></div>
+  </div>
+
+  <div class="text">
+    A video that reminds me of you 💗
+  </div>
+  <div class="back-btn" onclick="goBack()">← Back</div>
+</div>
+
+<!-- YouTube API -->
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+let player;
+
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('player', {
+    videoId: 'x9L3V_bv2p8',
+    playerVars: {
+      autoplay: 1,
+      mute: 1,
+      playsinline: 1,
+      rel: 0
+    },
+    events: {
+      onReady: function(event) {
+        event.target.playVideo();
+      }
+    }
+  });
+}
+function goBack() {
+  window.location.href = "G2.html";
+}
+
+</script>
+
+</body>
+</html>
